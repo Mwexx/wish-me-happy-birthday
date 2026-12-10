@@ -7,43 +7,56 @@
   <meta name="description" content="A little birthday joy. Tap to send birthday wishes and watch the flowers bloom!" />
   <title>wish me happybirthday</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
-    :root { --ink:#3b2940; --pink:#fb7185; --cream:#fff8ef; --lav:#a78bfa; }
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@500;600;700&display=swap');
+    :root { --gold:#d4ad63; --cream:#fffaf1; --ink:#25231f; }
     * { box-sizing:border-box; }
-    body { margin:0; min-height:100svh; overflow:hidden; color:var(--ink); font-family:'DM Sans',sans-serif; background:radial-gradient(ellipse at 12% 12%,#ffe8dc 0,transparent 33%),radial-gradient(ellipse at 88% 84%,#e9dcff 0,transparent 35%),var(--cream); }
-    .sparkle { position:fixed; color:#f5b849; opacity:.75; animation:twinkle 2.5s ease-in-out infinite alternate; pointer-events:none; }
-    .s1{top:12%;left:12%;font-size:22px}.s2{top:22%;right:15%;font-size:17px;animation-delay:.8s}.s3{bottom:17%;left:18%;font-size:16px;animation-delay:1.2s}.s4{bottom:20%;right:12%;font-size:25px;animation-delay:.4s}
-    main { min-height:100svh; display:grid; place-items:center; padding:24px; }
-    .card { position:relative; isolation:isolate; width:min(100%,560px); text-align:center; padding:clamp(38px,8vw,68px) clamp(24px,7vw,58px) 52px; border:1px solid rgba(255,255,255,.85); border-radius:34px; background:rgba(255,255,255,.7); box-shadow:0 24px 90px rgba(99,67,102,.12); backdrop-filter:blur(14px); }
-    .badge { display:inline-flex; gap:8px; align-items:center; padding:9px 15px; color:#9b5c77; background:#fff0f3; border-radius:99px; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
-    h1 { margin:25px 0 13px; font-family:'Playfair Display',Georgia,serif; font-weight:700; font-size:clamp(42px,10vw,68px); line-height:1.02; letter-spacing:-.045em; }
-    h1 span { color:#ec6f8d; }
-    .copy { max-width:365px; margin:0 auto 29px; color:#796d7a; font-size:16px; line-height:1.7; }
-    button { appearance:none; border:0; border-radius:99px; padding:17px 27px; background:linear-gradient(135deg,#fa7892,#e875b2); color:#fff; font:700 16px 'DM Sans',sans-serif; box-shadow:0 10px 24px rgba(231,103,151,.3); cursor:pointer; transition:transform .2s,box-shadow .2s; }
-    button:hover { transform:translateY(-3px); box-shadow:0 14px 30px rgba(231,103,151,.4); }
+    body { margin:0; min-height:100svh; overflow:hidden; color:var(--ink); font-family:'DM Sans',sans-serif; background:#5d6d55; }
+    body::before { content:""; position:fixed; inset:-24px; z-index:-2; background:url('birthday.jpeg') center 38% / cover no-repeat; filter:saturate(.88) contrast(.96); transform:scale(1.02); }
+    body::after { content:""; position:fixed; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(18,28,20,.62) 0%,rgba(18,28,20,.22) 48%,rgba(18,28,20,.05) 100%),linear-gradient(0deg,rgba(20,20,16,.28),transparent 55%); }
+    main { min-height:100svh; display:flex; align-items:center; padding:clamp(22px,5vw,72px); }
+    .card { position:relative; isolation:isolate; width:min(410px,44vw); text-align:center; padding:clamp(30px,4.5vw,54px) clamp(24px,4vw,48px) 36px; border:1px solid rgba(255,248,223,.72); border-radius:8px; background:rgba(255,252,241,.88); box-shadow:0 24px 80px rgba(20,24,18,.28),inset 0 0 0 5px rgba(212,173,99,.14); backdrop-filter:blur(12px); }
+    .card::before,.card::after { content:"✦"; position:absolute; top:18px; color:var(--gold); font-size:18px; }
+    .card::before { left:18px; }.card::after { right:18px; }
+    .badge { display:inline-flex; gap:8px; align-items:center; color:#7d6a43; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+    .badge::before,.badge::after { content:""; width:28px; height:1px; background:var(--gold); }
+    h1 { margin:22px 0 12px; font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; font-size:clamp(44px,6vw,72px); line-height:.82; letter-spacing:0; text-transform:uppercase; }
+    h1 span { display:block; margin-top:12px; color:#9a653c; font-size:.58em; line-height:1; letter-spacing:.08em; }
+    .copy { max-width:315px; margin:0 auto 24px; color:#676459; font-size:15px; line-height:1.7; }
+    button { appearance:none; border:1px solid #b78d4a; border-radius:999px; padding:15px 22px; background:#25372b; color:#fffaf0; font:700 14px 'DM Sans',sans-serif; box-shadow:0 10px 24px rgba(37,55,43,.22); cursor:pointer; transition:transform .2s,background .2s,box-shadow .2s; }
+    button:hover { transform:translateY(-2px); background:#314839; box-shadow:0 14px 28px rgba(37,55,43,.28); }
     button:active { transform:scale(.97); }
-    button:focus-visible { outline:3px solid #af83ee; outline-offset:4px; }
-    .hint { margin:16px 0 0; color:#a297a4; font-size:12px; }
+    button:focus-visible { outline:3px solid #d4ad63; outline-offset:4px; }
+    .hint { margin:13px 0 0; color:#938970; font-family:'Cormorant Garamond',Georgia,serif; font-size:14px; font-weight:700; }
+    .message { min-height:21px; margin-top:13px; color:#9a653c; font-size:13px; font-weight:700; }
+    .decoration { position:fixed; z-index:2; color:var(--gold); pointer-events:none; filter:drop-shadow(0 3px 10px rgba(25,29,20,.18)); }
+    .balloon { width:50px; height:62px; border:1px solid rgba(255,248,223,.55); border-radius:50% 50% 48% 48%; background:rgba(188,145,83,.72); backdrop-filter:blur(3px); }
+    .balloon::after { content:""; position:absolute; left:24px; top:60px; width:1px; height:86px; background:rgba(255,248,223,.65); transform:rotate(4deg); transform-origin:top; }
+    .balloon::before { content:""; position:absolute; left:21px; bottom:-7px; border-left:4px solid transparent; border-right:4px solid transparent; border-bottom:7px solid rgba(188,145,83,.8); }
+    .b1 { right:7%; top:11%; transform:rotate(-8deg); }.b2 { right:13%; bottom:18%; width:38px; height:48px; background:rgba(120,143,112,.68); transform:rotate(7deg); }.b2::after { height:62px; top:46px; }.b2::before { left:16px; }
+    .sparkle { position:fixed; z-index:2; color:#fff3c8; font-size:18px; opacity:.85; animation:twinkle 2.5s ease-in-out infinite alternate; pointer-events:none; }
+    .s1{top:12%;left:48%}.s2{top:24%;right:29%;animation-delay:.8s}.s3{bottom:10%;left:35%;animation-delay:1.2s}.s4{bottom:26%;right:4%;animation-delay:.4s}
     .flowers { position:fixed; inset:0; z-index:5; overflow:hidden; pointer-events:none; }
-    .flower { position:absolute; bottom:-70px; font-size:clamp(28px,5vw,52px); animation:floatUp var(--duration,4s) cubic-bezier(.16,.63,.36,1) forwards; filter:drop-shadow(0 5px 4px #6d3f2820); }
-    .flower.confetti { font-size:clamp(16px,3vw,28px); }
-    .message { height:24px; margin-top:16px; color:#bd5f82; font-size:14px; font-weight:600; }
+    .flower { position:absolute; bottom:-70px; font-size:clamp(24px,4vw,46px); animation:floatUp var(--duration,4s) cubic-bezier(.16,.63,.36,1) forwards; filter:drop-shadow(0 5px 4px rgba(50,35,20,.18)); }
+    .flower.confetti { font-size:clamp(14px,2.5vw,24px); }
     @keyframes floatUp { 0%{transform:translate(0,0) rotate(0) scale(.45);opacity:0} 12%{opacity:1} 100%{transform:translate(var(--drift),-115vh) rotate(var(--spin)) scale(1.05);opacity:0} }
-    @keyframes twinkle { from{transform:scale(.8) rotate(-10deg);opacity:.4} to{transform:scale(1.15) rotate(12deg);opacity:.9} }
+    @keyframes twinkle { from{transform:scale(.75) rotate(-10deg);opacity:.35} to{transform:scale(1.12) rotate(12deg);opacity:.95} }
+    @media (max-width:760px) { body::before{background-position:center 35%;} body::after{background:linear-gradient(0deg,rgba(16,24,18,.72) 0%,rgba(16,24,18,.18) 58%,rgba(16,24,18,.08) 100%);} main{align-items:flex-end;justify-content:center;padding:18px;} .card{width:min(390px,92vw);margin-bottom:10px;padding:28px 20px 24px;background:rgba(255,252,241,.91);} h1{font-size:clamp(42px,14vw,58px);} .copy{font-size:14px;margin-bottom:18px;} .b1{right:8%;top:8%;transform:scale(.75) rotate(-8deg)}.b2{display:none}.s1{left:8%;top:8%}.s2{right:8%;top:16%}.s3,.s4{display:none} }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; } }
   </style>
 </head>
 <body>
   <span class="sparkle s1" aria-hidden="true">✦</span><span class="sparkle s2" aria-hidden="true">✧</span>
   <span class="sparkle s3" aria-hidden="true">✦</span><span class="sparkle s4" aria-hidden="true">✧</span>
+  <span class="decoration balloon b1" aria-hidden="true"></span>
+  <span class="decoration balloon b2" aria-hidden="true"></span>
   <main>
     <section class="card" aria-labelledby="title">
-      <div class="badge"><span aria-hidden="true">🎂</span> It's my special day</div>
-      <h1 id="title">wish me<br><span>happybirthday</span></h1>
-      <p class="copy">A little birthday love goes a long way. Send me your wishes and let's make this day bloom! 💕</p>
-      <button id="wish" type="button">Send birthday wishes <span aria-hidden="true">💌</span></button>
+      <div class="badge">It's my special day</div>
+      <h1 id="title">Birthday<span>Celebration</span></h1>
+      <p class="copy">A little birthday love goes a long way. Send me your wishes and let the day bloom with joy.</p>
+      <button id="wish" type="button">Send birthday wishes <span aria-hidden="true">♡</span></button>
       <div class="message" id="message" aria-live="polite"></div>
-      <p class="hint">Go on, make a wish ✨</p>
+      <p class="hint">Make a wish and let it soar</p>
     </section>
   </main>
   <div class="flowers" id="flowers" aria-hidden="true"></div>
